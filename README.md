@@ -28,6 +28,27 @@ node bin/football-weekend.mjs watch remove team "Hamburger SV"
 
 The list lives in `watchlist.json` and can be edited by hand.
 
+## Predictor game
+
+Guess a scoreline yourself, then settle it once the match has been played to see how it scored.
+This is separate from the report's own model-based `Prediction:` line — this one is your own guess,
+kept in `predictions.json`.
+
+```
+node bin/football-weekend.mjs predict add "Arsenal vs Chelsea" 2-1 --competition "Premier League" --kickoff 2026-09-05T16:00:00+03:00
+node bin/football-weekend.mjs predict list
+node bin/football-weekend.mjs predict settle <id> 3-2
+node bin/football-weekend.mjs predict score
+```
+
+Scoring, applied in this order:
+- wrong result (win/draw/loss doesn't match) — **-10**
+- correct result but not a draw, and goal difference correct, but not the exact score — **+15**
+- correct draw, but the exact scoreline is wrong — **+20**
+- exact score — **+30**
+- correct result only, with neither the difference nor the score matching — **0** (not specified by
+  the original rules; kept as a neutral default rather than a penalty or a bonus)
+
 ## International breaks
 
 The report detects a FIFA international break on its own. During one it covers the watchlist

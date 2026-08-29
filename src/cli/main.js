@@ -6,6 +6,7 @@ import { runClaude } from '../preview/run-claude.js';
 import { findSpoilers } from '../preview/spoiler-guard.js';
 import { readCache, writeCache } from '../preview/cache.js';
 import { addToWatchlist, loadWatchlist, removeFromWatchlist } from '../watchlist/watchlist.js';
+import { addPrediction, loadPredictions, settlePrediction, totalScore } from '../predictions/predictions.js';
 
 const HELP = `football-weekend — spoiler-free weekly preview of the top European leagues
 
@@ -14,6 +15,10 @@ Usage
   football-weekend watch                  show the watchlist
   football-weekend watch add <team|player|nation> <name>
   football-weekend watch remove <team|player|nation> <name>
+  football-weekend predict add "<Home> vs <Away>" <homeGoals>-<awayGoals> [--competition <name>] [--kickoff <iso>]
+  football-weekend predict list
+  football-weekend predict settle <id> <homeGoals>-<awayGoals>
+  football-weekend predict score
 
 Options
   --leagues <keys>   comma-separated: ${Object.keys(LEAGUES).join(', ')} (default: ${DEFAULT_LEAGUE_KEYS.join(',')})
@@ -61,9 +66,100 @@ async function handleWatch(argv) {
   return 0;
 }
 
+function parseScore(text, label) {
+  const match = /^(\d+)\s*[-:]\s*(\d+)$/.exec((text ?? '').trim());
+
+  if (!match) {
+    throw new Error(`Expected a score like 2-1 for ${label}, got "${text}"`);
+  }
+
+  return { home: Number(match[1]), away: Number(match[2]) };
+}
+
+function renderPrediction(p) {
+  const status = p.points === null
+    ? 'pending'
+    : `settled ${p.actualHome}-${p.actualAway} → ${p.points >= 0 ? '+' : ''}${p.points} pts`;
+
+  return `${p.id.slice(0, 8)}  ${p.home} vs ${p.away} — guessed ${p.guessHome}-${p.guessAway} (${status})`;
+}
+
+async function handlePredict(argv) {
+  const [action, ...rest] = argv;
+
+  if (action === 'list' || !action) {
+    const predictions = await loadPredictions();
+
+    console.log(predictions.length > 0 ? predictions.map(renderPrediction).join('\n') : '(no predictions yet)');
+
+    return 0;
+  }
+
+  if (action === 'score') {
+    console.log(`Total: ${await totalScore()} pts`);
+
+    return 0;
+  }
+
+  if (action === 'add') {
+    const { values, positionals } = parseArgs({
+      args: rest,
+      options: { competition: { type: 'string' }, kickoff: { type: 'string' } },
+      allowPositionals: true,
+    });
+    const [matchup, scoreText] = positionals;
+
+    if (!matchup || !scoreText || !matchup.includes(' vs ')) {
+      console.error('Usage: football-weekend predict add "<Home> vs <Away>" <homeGoals>-<awayGoals> [--competition <name>] [--kickoff <iso>]');
+
+      return 1;
+    }
+
+    const [home, away] = matchup.split(' vs ').map((s) => s.trim());
+    const { home: guessHome, away: guessAway } = parseScore(scoreText, 'the guess');
+    const prediction = await addPrediction({
+      competition: values.competition,
+      home,
+      away,
+      kickoff: values.kickoff,
+      guessHome,
+      guessAway,
+    });
+
+    console.log(`Added: ${renderPrediction(prediction)}`);
+
+    return 0;
+  }
+
+  if (action === 'settle') {
+    const [id, scoreText] = rest;
+
+    if (!id || !scoreText) {
+      console.error('Usage: football-weekend predict settle <id> <homeGoals>-<awayGoals>');
+
+      return 1;
+    }
+
+    const { home: actualHome, away: actualAway } = parseScore(scoreText, 'the actual result');
+    const prediction = await settlePrediction(id, { actualHome, actualAway });
+
+    console.log(`Settled: ${renderPrediction(prediction)}`);
+
+    return 0;
+  }
+
+  console.error('Usage: football-weekend predict [add|list|settle|score]');
+
+  return 1;
+}
+
 export async function main(argv) {
   if (argv[0] === 'watch') {
     return handleWatch(argv.slice(1));
+  }
+
+  if (argv[0] === 'predict') {
+    return handlePredict(argv.slice(1));
   }
 
   const { values } = parseArgs({
