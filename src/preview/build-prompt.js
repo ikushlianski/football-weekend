@@ -1,3 +1,5 @@
+import { sourceRules } from './sources.js';
+
 function bullets(items) {
   return items.length > 0 ? items.map((item) => `- ${item}`).join('\n') : '- (none)';
 }
@@ -12,6 +14,9 @@ export function buildPrompt({ leagues, window, watchlist, focusOnWatchlist }) {
   return `You are producing a spoiler-free football weekend preview for a reader in Moscow.
 
 Research the web for fixtures and news. Today is ${window.fromIso} (${window.fromWeekday}, ${window.timeZone}).
+
+Men's senior football only — never women's, youth, reserve, U21 or academy fixtures,
+and never a women's or youth story in the news sections.
 
 Window: ${window.fromIso} through ${window.toIso} (${window.toWeekday}) inclusive.
 
@@ -34,6 +39,8 @@ every fixture of the watchlist national teams above (qualifiers, Nations League 
 plus any other genuinely major international fixture in the window. Say explicitly at the top that
 this is an international break. If the window mixes both, cover both, internationals first.
 Also flag which watchlist players have been called up and are therefore away from their clubs.
+
+${sourceRules()}
 
 ABSOLUTE RULE — NO SPOILERS. The reader has not watched any football yet.
 Never state, hint at, or imply the result of any match that has already been played:

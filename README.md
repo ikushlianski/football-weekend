@@ -34,6 +34,17 @@ The report detects a FIFA international break on its own. During one it covers t
 national teams' fixtures instead of the domestic leagues, and flags which watchlist players
 have been called up.
 
+## Sources
+
+Research is confined to an allowlist: the official competition sites for kickoff times, venues and
+standings, and BBC/Guardian/Sky/Athletic/Reuters/Kicker/Marca/AS/Gazzetta/Sport-Express/Championat
+plus Transfermarkt for news, injuries and squads. Blogs, aggregators, betting and tipster sites,
+social media and fan forums are excluded, as are every site's results, scores, live-blog and
+match-report pages. Each fixture cites the domain its kickoff time came from and the report ends
+with the list of domains used. The allowlist lives in `src/preview/sources.js`.
+
+Men's senior football only.
+
 ## Spoiler policy
 
 The research prompt forbids scorelines, winners, losers, form strings and any result-derived
