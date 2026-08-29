@@ -57,3 +57,15 @@ still looks like a result.
 
 Research runs through the `claude` CLI with web search. Reports are cached per day under
 `.cache/`; `--refresh` bypasses the cache.
+
+## Web UI
+
+A React Router (framework mode, SSR) app in `web/` wraps the same core. Loaders and actions call
+the same modules the CLI does, so the report, the cache and the watchlist are shared.
+
+```
+cd web && npm run dev
+```
+
+`/` builds and shows the week's preview, with league checkboxes and a watchlist-only toggle;
+`/watchlist` adds and removes clubs, players and national teams.
