@@ -86,6 +86,8 @@ For every single fixture output exactly this shape, prefixing watchlist fixtures
 - **Players to watch:** 1-3 names and why, without any performance statistics from played matches
 - **Intrigue:** injuries, suspensions, transfers, managerial pressure, off-field stories,
   scandals or controversies from this week
+- **Prediction:** the probability split from the PREDICTOR rules above, e.g.
+  \`48% / 27% / 25% (home / draw / away)\`, or \`not modelled\` — never a scoreline
 
 Whenever a watchlist player's club or nation plays, add a
 \`- **Watchlist:** <player>\` line saying whether he is fit, suspended, called up or expected

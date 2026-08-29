@@ -37,13 +37,30 @@ have been called up.
 ## Sources
 
 Research is confined to an allowlist: the official competition sites for kickoff times, venues and
-standings, and BBC/Guardian/Sky/Athletic/Reuters/Kicker/Marca/AS/Gazzetta/Sport-Express/Championat
-plus Transfermarkt for news, injuries and squads. Blogs, aggregators, betting and tipster sites,
-social media and fan forums are excluded, as are every site's results, scores, live-blog and
-match-report pages. Each fixture cites the domain its kickoff time came from and the report ends
-with the list of domains used. The allowlist lives in `src/preview/sources.js`.
+standings, and Guardian/Sky/Athletic/Reuters/Kicker/Marca/AS/Gazzetta/Sport-Express/Championat/
+Pressball/Football.by/Tribuna plus Transfermarkt for news, injuries and squads. Blogs, aggregators,
+betting and tipster sites, social media and fan forums are excluded, as are every site's results,
+scores, live-blog and match-report pages. Each fixture cites the domain its kickoff time came from
+and the report ends with the list of domains used. The allowlist lives in `src/preview/sources.js`.
+
+Belarusian kickoff times come only from the federation or the two watchlist clubs' own sites, since
+those times are only confirmed roughly a week out and aggregators routinely carry stale ones.
+
+A few primary sources (bbc.com, kicker.de, abff.by, legaseriea.it's fixtures page) are known to be
+unreachable or empty. When that happens the research falls back, in order, to the home club's own
+site, ESPN's schedule (converted out of US Eastern), the Wikipedia season article, then Goal or
+Sofascore — never dropping a fixture just because the primary source failed.
 
 Men's senior football only.
+
+## Predictor
+
+Every fixture also gets a model-based outcome prediction — a probability split
+(`48% / 27% / 25%`, home/draw/away) rather than a scoreline — drawn only from Elo ratings
+(clubelo.com), Opta's Supercomputer (theanalyst.com) and Sofascore's pre-match ratings. It's built
+from ratings, standings, home advantage and this week's squad news, never from a past scoreline or
+form string, so it can't leak a result. If no model covers a fixture it's marked "not modelled"
+instead of guessed.
 
 ## Spoiler policy
 

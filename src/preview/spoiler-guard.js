@@ -12,5 +12,6 @@ export function findSpoilers(markdown) {
     .split('\n')
     .map((line, index) => ({ line: line.trim(), number: index + 1 }))
     .filter(({ line }) => SPOILER_PATTERNS.some((pattern) => pattern.test(line)))
-    .filter(({ line }) => !/\d+\s*[-–:]\s*\d+\s*(MSK|msk)/.test(line));
+    .filter(({ line }) => !/\d+\s*[-–:]\s*\d+\s*(MSK|msk)/.test(line))
+    .filter(({ line }) => !/^\*{0,2}Prediction:?\*{0,2}/i.test(line));
 }

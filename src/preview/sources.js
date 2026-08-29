@@ -39,6 +39,11 @@ export const SOURCES = {
     'legaseriea.it fixtures page — renders empty, no data in the HTML',
   ],
   belarus: ['abff.by', 'pressball.by', 'football.by', 'dinamo-minsk.by', 'torpedo.by'],
+  predictor: [
+    'clubelo.com (Elo club-strength ratings)',
+    'theanalyst.com (Opta Supercomputer match predictions)',
+    'sofascore.com match-rating pages (pre-match ratings only, never the result feed)',
+  ],
 };
 
 export function sourceRules() {
@@ -82,6 +87,15 @@ Say in the report which tier each kick-off came from when it was not the officia
 Before dropping a competition as unverifiable, check the Wikipedia season article for which clubs
 are actually in the division. A pairing that looks like it belongs to a lower division usually
 does not: promoted clubs are the normal case, not a sign of bad data.
+
+PREDICTOR. Every fixture gets a model-based outcome prediction, sourced only from:
+${list(SOURCES.predictor)}
+Give it as a probability split, e.g. \`Prediction: 48% / 27% / 25% (home / draw / away)\`,
+never as a predicted scoreline — a scoreline reads exactly like a spoiler and must not appear.
+Base it only on published ratings, current standings, home advantage and this week's squad news
+(injuries, suspensions). Never justify a prediction with a past scoreline, a head-to-head record,
+or a form string — that is exactly the spoiler this report exists to avoid. If none of the
+predictor sources cover a fixture, write \`Prediction: not modelled\` rather than guessing.
 
 Finish the report with a \`## Sources\` list of the domains actually used.`;
 }
