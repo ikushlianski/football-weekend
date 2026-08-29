@@ -9,7 +9,6 @@ export const SOURCES = {
     'fifa.com',
   ],
   news: [
-    'bbc.com/sport',
     'theguardian.com/football',
     'skysports.com/football',
     'theathletic.com',
