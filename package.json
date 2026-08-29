@@ -1,0 +1,11 @@
+{
+  "name": "football-weekend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": { "football-weekend": "./bin/football-weekend.mjs" },
+  "scripts": {
+    "start": "node ./bin/football-weekend.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
