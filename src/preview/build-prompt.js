@@ -52,6 +52,11 @@ the reader needs the tournament situation — present them as the present state 
 consequence of specific matches.
 If a news item cannot be told without revealing a result, drop it entirely.
 
+EUROPEAN COMPETITION. The Champions League and Europa League are covered on the same terms as
+the domestic leagues. When no European match falls inside the window, say what stage the
+competition is actually at — the draw, the fixture release, which watchlist clubs are in which
+pot or group — rather than omitting the section.
+
 RESEARCH METHOD — one dedicated web search per fixture, minimum.
 Never write a fixture's preview from a league-wide fixture list: that produces wrong kick-off
 times, invented pairings and clubs from the wrong division. For EVERY match you report, run a

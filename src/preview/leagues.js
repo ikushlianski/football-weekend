@@ -5,6 +5,8 @@ export const LEAGUES = {
   laliga: { name: 'La Liga', country: 'Spain', default: true },
   rpl: { name: 'Russian Premier League', country: 'Russia', default: false },
   bvl: { name: 'Belarusian Premier League (Vysheyshaya Liga)', country: 'Belarus', default: true },
+  ucl: { name: 'UEFA Champions League', country: 'Europe', default: true },
+  uel: { name: 'UEFA Europa League', country: 'Europe', default: true },
 };
 
 export const DEFAULT_LEAGUE_KEYS = Object.entries(LEAGUES)
