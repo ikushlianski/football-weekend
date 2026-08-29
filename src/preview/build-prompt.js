@@ -52,6 +52,21 @@ the reader needs the tournament situation — present them as the present state 
 consequence of specific matches.
 If a news item cannot be told without revealing a result, drop it entirely.
 
+RESEARCH METHOD — one dedicated web search per fixture, minimum.
+Never write a fixture's preview from a league-wide fixture list: that produces wrong kick-off
+times, invented pairings and clubs from the wrong division. For EVERY match you report, run a
+search for that match by name, and confirm the kick-off against the competition's own site or a
+club's own site. Run a further search per watchlist player for availability.
+Prefer a club's own website over any aggregator when the two disagree — the club is right.
+
+THIS WEEK'S PRE-MATCH WORDS. Every fixture must carry what the managers actually said in this
+week's pre-match press conference, quoted directly, plus this week's training-ground news:
+who returned to training, who is suspended, who is being sold or signed before the window shuts.
+If no presser has been held yet for a fixture, say so rather than inventing a line.
+
+CITATIONS IN FULL. Every factual claim ends with a markdown link to the exact page it came from,
+\`[domain](url)\`, not a bare domain. A claim with no link does not go in the report.
+
 OUTPUT FORMAT — GitHub-flavoured markdown, nothing else, no preamble, no closing summary.
 
 # Football Weekend — ${window.fromIso} to ${window.toIso}

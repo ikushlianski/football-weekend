@@ -7,7 +7,7 @@ const WATCHLIST_PATH = resolve(dirname(fileURLToPath(import.meta.url)), '../../w
 const KEY_BY_KIND = { team: 'teams', player: 'players', nation: 'nations' };
 
 const SEED = {
-  teams: ['Arsenal', 'Hamburger SV'],
+  teams: ['Arsenal', 'Hamburger SV', 'Dinamo Minsk', 'Torpedo-BelAZ Zhodino'],
   players: ['Alexey Batrakov', 'Mykhailo Mudryk'],
   nations: ['Belarus', 'England', 'Ukraine'],
 };

@@ -7,6 +7,7 @@ export const SOURCES = {
     'premierliga.ru',
     'uefa.com',
     'fifa.com',
+    'abff.by',
   ],
   news: [
     'theguardian.com/football',
@@ -19,8 +20,12 @@ export const SOURCES = {
     'gazzetta.it',
     'sport-express.ru',
     'championat.com',
+    'pressball.by',
+    'football.by',
+    'by.tribuna.com',
   ],
   squads: ['transfermarkt.com', 'premierinjuries.com'],
+  belarus: ['abff.by', 'pressball.by', 'football.by', 'dinamo-minsk.by', 'torpedo.by'],
 };
 
 export function sourceRules() {
@@ -43,5 +48,13 @@ league-table-with-form pages — open its fixtures, calendar, news and squad pag
 results table appears anyway, do not carry any of it into the report.
 Every fixture line ends with a \`· source: <domain>\` for the kickoff time, and every intrigue
 bullet that makes a factual claim names its domain in brackets.
+BELARUSIAN PREMIER LEAGUE — kick-off times there are only fixed roughly a week before the round,
+and search engines and aggregators routinely carry a stale or invented time. Take a Belarusian
+kick-off ONLY from the federation or the club itself:
+${list(SOURCES.belarus)}
+If the time is not published on one of those, write "TBC — not yet fixed" and say so plainly;
+never fill it in from a search snippet, an aggregator or a betting site. Name the source and the
+date the time was published.
+
 Finish the report with a \`## Sources\` list of the domains actually used.`;
 }
