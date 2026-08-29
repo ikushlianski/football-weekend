@@ -22,10 +22,11 @@ async function savePredictions(predictions) {
   await writeFile(PREDICTIONS_PATH, `${JSON.stringify(predictions, null, 2)}\n`, 'utf8');
 }
 
-export async function addPrediction({ competition, home, away, kickoff, guessHome, guessAway }) {
+export async function addPrediction({ by, competition, home, away, kickoff, guessHome, guessAway }) {
   const predictions = await loadPredictions();
   const prediction = {
     id: randomUUID(),
+    by: by ?? 'me',
     competition: competition ?? null,
     home,
     away,
@@ -75,8 +76,32 @@ export async function settlePrediction(idOrPrefix, { actualHome, actualAway }) {
   return prediction;
 }
 
-export async function totalScore() {
+export async function totalScore(by) {
   const predictions = await loadPredictions();
 
-  return predictions.reduce((sum, p) => sum + (p.points ?? 0), 0);
+  return predictions
+    .filter((p) => !by || p.by === by)
+    .reduce((sum, p) => sum + (p.points ?? 0), 0);
+}
+
+export async function leaderboard() {
+  const predictions = await loadPredictions();
+  const byPredictor = new Map();
+
+  for (const p of predictions) {
+    const name = p.by ?? 'me';
+    const entry = byPredictor.get(name) ?? { by: name, points: 0, settled: 0, pending: 0, exact: 0 };
+
+    if (p.points === null) {
+      entry.pending += 1;
+    } else {
+      entry.points += p.points;
+      entry.settled += 1;
+      if (p.points === 30) entry.exact += 1;
+    }
+
+    byPredictor.set(name, entry);
+  }
+
+  return [...byPredictor.values()].sort((a, b) => b.points - a.points || b.exact - a.exact);
 }

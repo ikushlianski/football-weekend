@@ -35,11 +35,16 @@ This is separate from the report's own model-based `Prediction:` line — this o
 kept in `predictions.json`.
 
 ```
-node bin/football-weekend.mjs predict add "Arsenal vs Chelsea" 2-1 --competition "Premier League" --kickoff 2026-09-05T16:00:00+03:00
+node bin/football-weekend.mjs predict add "Arsenal vs Chelsea" 2-1 --by Ilya --competition "Premier League" --kickoff 2026-09-05T16:00:00+03:00
 node bin/football-weekend.mjs predict list
 node bin/football-weekend.mjs predict settle <id> 3-2
-node bin/football-weekend.mjs predict score
+node bin/football-weekend.mjs predict score --by Ilya
+node bin/football-weekend.mjs predict leaderboard
 ```
+
+`--by <name>` tags a prediction with whoever made it (defaults to `me`), so several people can log
+guesses into the same `predictions.json` and be ranked separately. `predict leaderboard` sums each
+predictor's settled points and shows their settled/exact/pending counts, highest score first.
 
 Scoring, applied in this order:
 - wrong result (win/draw/loss doesn't match) — **-10**
